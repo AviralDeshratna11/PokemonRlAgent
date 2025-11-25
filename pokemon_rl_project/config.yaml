@@ -1,0 +1,39 @@
+# Pokémon RL World Model Configuration
+
+# Environment settings
+emulator_speed: 0  # 0 = unbounded speed
+
+# Model architecture
+latent_dim: 64        # Dimension of latent space
+action_dim: 11        # Number of primitive actions (GBA buttons + none)
+subgoal_dim: 16       # Number of high-level subgoals
+hidden_dim: 256       # Hidden dimension for RNN
+
+# Training hyperparameters
+batch_size: 32
+buffer_size: 100000
+gamma: 0.99           # Discount factor
+imagination_horizon: 15  # Steps to imagine ahead
+
+# Learning rates
+lr_encoder: 0.001
+lr_dynamics: 0.001
+lr_controller: 0.0003
+
+# Training schedule
+num_cycles: 100              # Number of complete training cycles
+collection_steps: 1000       # Real environment steps per cycle
+world_model_updates: 100     # World model gradient updates per cycle
+policy_updates: 50           # Policy gradient updates per cycle
+
+# Reward shaping
+reward_move: 0.01           # Small reward for moving
+reward_badge: 100.0         # Large reward for getting badge
+reward_level_up: 10.0       # Reward for leveling up Pokemon
+reward_new_pokemon: 50.0    # Reward for catching new Pokemon
+
+# Exploration
+initial_random_steps: 10000  # Random exploration at start
+epsilon_start: 1.0
+epsilon_end: 0.01
+epsilon_decay_steps: 100000
